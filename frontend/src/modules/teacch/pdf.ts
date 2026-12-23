@@ -45,6 +45,9 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   })
 }
 
+/** Pictograms already downloaded, so refreshing the preview doesn't fetch them again. */
+const downloaded = new Map<number, LoadedImage>()
+
 /**
  * Fetches a picture for the PDF. ARASAAC serves its pictograms with
  * Access-Control-Allow-Origin: *, so they can be embedded from the browser.
@@ -53,9 +56,13 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 export async function loadPicture(picture: Picture): Promise<LoadedImage | null> {
   try {
     if (picture.kind === 'arasaac') {
+      const cached = downloaded.get(picture.id)
+      if (cached) return cached
       const res = await fetch(pictogramUrl(picture.id, 500))
       if (!res.ok) return null
-      return { data: await blobToDataUrl(await res.blob()), format: 'PNG' }
+      const image: LoadedImage = { data: await blobToDataUrl(await res.blob()), format: 'PNG' }
+      downloaded.set(picture.id, image)
+      return image
     }
     if (picture.kind === 'photo') {
       const src = 'src' in picture ? picture.src : getPhoto(picture.photoId)

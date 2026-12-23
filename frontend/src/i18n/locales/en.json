@@ -111,7 +111,10 @@
     "saveErrorAccount": "Could not save. Check the internet connection and try again.",
     "storageAccount": "Saved in your account. Only you can see it.",
     "photoPrivacy": "Photos stay on this device only. They are never uploaded.",
-    "photoMissing": "This photo is on another device. Choose another picture."
+    "photoMissing": "This photo is on another device. Choose another picture.",
+    "suggestions": "Common pictograms",
+    "showMore": "Show {{count}} more",
+    "writeWord": "Write the word"
   },
   "account": {
     "savedOnDevice": "They are saved only on this device for now.",
@@ -273,9 +276,8 @@
         "how": "Put a sign in each area to show clearly where each one begins. Use the same colour for signs in the same space or floor."
       }
     },
-    "howTitle": "How to use it:",
-    "materialName": "Material title (optional)",
-    "optionsTitle": "Print options",
+    "howTitle": "How to use it",
+    "materialName": "Sheet title (optional)",
     "options": {
       "orientation": "Orientation",
       "orientations": {
@@ -313,25 +315,20 @@
       },
       "color": "Band colour"
     },
-    "cardsTitle": "Cards",
     "cardsHeading_one": "{{count}} card (up to {{max}})",
     "cardsHeading_other": "{{count}} cards (up to {{max}})",
     "useExample": "Use the example",
     "fromMyLists": "Add from my lists",
     "chooseList": "Choose a list…",
     "nextTitle": "What comes after the work?",
-    "nextHint": "It goes at the end of the work strip (optional).",
-    "chooseNext": "Choose the next activity",
-    "useNext": "Use this activity",
-    "missing_one": "Add at least {{count}} card with its word.",
-    "missing_other": "Add at least {{count}} cards with their words.",
+    "nextHint": "Tap a pictogram. It goes at the end of the strip (optional).",
+    "missing_one": "Add {{count}} card to continue.",
+    "missing_other": "Add {{count}} cards to continue.",
     "download": "Download PDF",
-    "preview": "Preview",
     "save": "Save",
     "saved": "Saved.",
     "making": "Preparing the PDF…",
     "pdfError": "Could not create the PDF. Check the internet connection (pictograms are downloaded from ARASAAC).",
-    "previewTitle": "PDF preview",
     "printTip": "Tip: print on A4 at actual size, laminate the sheets and put velcro behind the cards and on the board spaces.",
     "confirmDelete": "Delete this material?",
     "colors": {
@@ -382,6 +379,37 @@
       "traysTitle": "Tray labels",
       "traysHint": "Stick each label on a task tray. FINISHED goes on the box for completed work.",
       "attribution": "Pictograms: Sergio Palao. Source: ARASAAC (arasaac.org). Licence: CC BY-NC-SA. Owner: Government of Aragon (Spain). Made with EduAssAI."
-    }
+    },
+    "stepCards": "Choose the cards",
+    "stepWork": "Set up the work",
+    "stepDesign": "Adjust the design",
+    "stepPrint": "Check the sheet",
+    "tapToAdd": "Tap a pictogram to add it. You can change its word and order afterwards.",
+    "full": "All the cards are in (maximum {{max}}). Remove one to add another.",
+    "missingWord": "Write the missing word on a card.",
+    "missingPhoto": "A photo is missing because it is on another device.",
+    "added": "Added: {{text}}.",
+    "removed": "Removed: {{text}}.",
+    "photo": "photo",
+    "exampleUsed": "Example loaded. Change anything you like.",
+    "undo": "Undo",
+    "undone": "Undone.",
+    "unsaved": "Unsaved changes.",
+    "ready": "All set.",
+    "saving": "Saving…",
+    "downloaded": "PDF downloaded: {{file}}",
+    "recovered": "We recovered your unfinished work.",
+    "startOver": "Start over",
+    "backToSaved": "Back to the saved version",
+    "discarded": "Draft discarded.",
+    "previewEmpty": "The sheet will appear here exactly as it prints.",
+    "previewFailed": "The sheet cannot be shown here, but you can download the PDF.",
+    "missingPictures_one": "{{count}} pictogram could not be downloaded: the sheet shows only its word. Check the connection.",
+    "missingPictures_other": "{{count}} pictograms could not be downloaded: the sheet shows only their words. Check the connection.",
+    "sheet": "Sheet {{current}} of {{total}}",
+    "previousSheet": "Previous sheet",
+    "nextSheet": "Next sheet",
+    "deleteMaterial": "Delete this material",
+    "storageDevice": "Saved only on this device."
   }
 }

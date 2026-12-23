@@ -111,7 +111,10 @@
     "saveErrorAccount": "No se pudo guardar. Revisa la conexión a internet e inténtalo otra vez.",
     "storageAccount": "Se guarda en tu cuenta. Solo tú puedes verlo.",
     "photoPrivacy": "Las fotos se quedan solo en este dispositivo. No se suben a internet.",
-    "photoMissing": "Esta foto está en otro dispositivo. Elige otra imagen."
+    "photoMissing": "Esta foto está en otro dispositivo. Elige otra imagen.",
+    "suggestions": "Pictogramas habituales",
+    "showMore": "Ver {{count}} más",
+    "writeWord": "Escribe la palabra"
   },
   "account": {
     "savedOnDevice": "Ahora se guardan solo en este dispositivo.",
@@ -273,9 +276,8 @@
         "how": "Pon un cartel en cada zona para marcar claramente dónde empieza cada una. Usa el mismo color para las señales de un mismo espacio o planta."
       }
     },
-    "howTitle": "Cómo se usa:",
-    "materialName": "Título del material (opcional)",
-    "optionsTitle": "Opciones de impresión",
+    "howTitle": "¿Cómo se usa?",
+    "materialName": "Título de la hoja (opcional)",
     "options": {
       "orientation": "Orientación",
       "orientations": {
@@ -313,25 +315,20 @@
       },
       "color": "Color de la banda"
     },
-    "cardsTitle": "Tarjetas",
     "cardsHeading_one": "{{count}} tarjeta (máximo {{max}})",
     "cardsHeading_other": "{{count}} tarjetas (máximo {{max}})",
     "useExample": "Usar el ejemplo",
     "fromMyLists": "Añadir desde mis listas",
     "chooseList": "Elige una lista…",
     "nextTitle": "¿Qué viene después del trabajo?",
-    "nextHint": "Va al final de la tira de trabajo (opcional).",
-    "chooseNext": "Elegir la actividad siguiente",
-    "useNext": "Usar esta actividad",
-    "missing_one": "Añade al menos {{count}} tarjeta con su palabra.",
-    "missing_other": "Añade al menos {{count}} tarjetas con su palabra.",
+    "nextHint": "Toca un pictograma. Va al final de la tira (opcional).",
+    "missing_one": "Añade {{count}} tarjeta para continuar.",
+    "missing_other": "Añade {{count}} tarjetas para continuar.",
     "download": "Descargar PDF",
-    "preview": "Vista previa",
     "save": "Guardar",
     "saved": "Guardado.",
     "making": "Preparando el PDF…",
     "pdfError": "No se pudo crear el PDF. Revisa la conexión a internet (los pictogramas se descargan de ARASAAC).",
-    "previewTitle": "Vista previa del PDF",
     "printTip": "Consejo: imprime en A4 a tamaño real, plastifica las hojas y pon velcro detrás de las tarjetas y en los huecos del tablero.",
     "confirmDelete": "¿Borrar este material?",
     "colors": {
@@ -382,6 +379,37 @@
       "traysTitle": "Etiquetas para las bandejas",
       "traysHint": "Pega cada etiqueta en una bandeja de tareas. La de TERMINADO va en la caja del trabajo acabado.",
       "attribution": "Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España). Creado con EduAssAI."
-    }
+    },
+    "stepCards": "Elige las tarjetas",
+    "stepWork": "Prepara el trabajo",
+    "stepDesign": "Ajusta el diseño",
+    "stepPrint": "Revisa la hoja",
+    "tapToAdd": "Toca un pictograma para añadirlo. Después puedes cambiar la palabra y el orden.",
+    "full": "Ya están todas las tarjetas (máximo {{max}}). Quita una si quieres poner otra.",
+    "missingWord": "Escribe la palabra que falta en una tarjeta.",
+    "missingPhoto": "Falta una foto que está en otro dispositivo.",
+    "added": "Añadido: {{text}}.",
+    "removed": "Quitado: {{text}}.",
+    "photo": "foto",
+    "exampleUsed": "Ejemplo cargado. Puedes cambiar lo que quieras.",
+    "undo": "Deshacer",
+    "undone": "Deshecho.",
+    "unsaved": "Cambios sin guardar.",
+    "ready": "Todo listo.",
+    "saving": "Guardando…",
+    "downloaded": "PDF descargado: {{file}}",
+    "recovered": "Hemos recuperado lo que dejaste a medias.",
+    "startOver": "Empezar de cero",
+    "backToSaved": "Volver a la versión guardada",
+    "discarded": "Borrador descartado.",
+    "previewEmpty": "Aquí verás la hoja tal como se imprime.",
+    "previewFailed": "No se puede mostrar la hoja aquí, pero puedes descargar el PDF.",
+    "missingPictures_one": "No se ha podido descargar {{count}} pictograma: en la hoja solo sale su palabra. Revisa la conexión.",
+    "missingPictures_other": "No se han podido descargar {{count}} pictogramas: en la hoja solo salen sus palabras. Revisa la conexión.",
+    "sheet": "Hoja {{current}} de {{total}}",
+    "previousSheet": "Hoja anterior",
+    "nextSheet": "Hoja siguiente",
+    "deleteMaterial": "Borrar este material",
+    "storageDevice": "Se guarda solo en este dispositivo."
   }
 }

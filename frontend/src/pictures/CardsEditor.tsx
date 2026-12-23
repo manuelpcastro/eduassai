@@ -14,8 +14,12 @@ interface Props {
   cards: Card[]
   onChange: (cards: Card[]) => void
   max: number
-  /** Heading for the list, e.g. "3 tarjetas en la lista". */
+  /** Heading for the list, e.g. "3 tarjetas en la lista"; '' for none. */
   heading?: string
+  /** Replaces the "add a card" panel when the screen has its own way to add. */
+  hideAdd?: boolean
+  /** A label for each position: a number, "Primero"… */
+  rowLabel?: (index: number) => string
 }
 
 function capitalize(text: string) {
@@ -23,7 +27,7 @@ function capitalize(text: string) {
 }
 
 /** An ordered list of cards (picture + word) with a panel to add more. Shared by modules. */
-export function CardsEditor({ cards, onChange, max, heading }: Props) {
+export function CardsEditor({ cards, onChange, max, heading, hideAdd, rowLabel }: Props) {
   const { t } = useTranslation()
 
   function update(index: number, card: Card) {
@@ -38,13 +42,14 @@ export function CardsEditor({ cards, onChange, max, heading }: Props) {
 
   return (
     <>
-      <h2>{heading ?? t('words.cardsInList', { count: cards.length })}</h2>
+      {heading !== '' && <h2>{heading ?? t('words.cardsInList', { count: cards.length })}</h2>}
       {cards.length === 0 ? (
         <p className="search-status">{t('words.noCardsYet')}</p>
       ) : (
         <ol className="card-list">
           {cards.map((card, i) => (
             <li key={i} className="card-list-item">
+              {rowLabel && <span className="row-label">{rowLabel(i)}</span>}
               <PictureView picture={card.picture} className="card-list-picture" />
               <label className="field card-list-text">
                 <span className="visually-hidden">{t('words.cardText', { number: i + 1 })}</span>
@@ -54,29 +59,34 @@ export function CardsEditor({ cards, onChange, max, heading }: Props) {
                   maxLength={60}
                   onChange={(e) => update(i, { ...card, text: e.target.value })}
                 />
+                {rowLabel && !card.text.trim() && <span className="form-message">{t('editor.writeWord')}</span>}
                 {isMissingPhoto(card.picture, getPhoto) && (
                   <span className="form-message">{t('editor.photoMissing')}</span>
                 )}
               </label>
               <span className="card-list-buttons">
-                <button
-                  type="button"
-                  className="icon-button"
-                  disabled={i === 0}
-                  aria-label={t('words.moveUp', { text: card.text })}
-                  onClick={() => move(i, -1)}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  className="icon-button"
-                  disabled={i === cards.length - 1}
-                  aria-label={t('words.moveDown', { text: card.text })}
-                  onClick={() => move(i, 1)}
-                >
-                  ↓
-                </button>
+                {max > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="icon-button"
+                      disabled={i === 0}
+                      aria-label={t('words.moveUp', { text: card.text })}
+                      onClick={() => move(i, -1)}
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-button"
+                      disabled={i === cards.length - 1}
+                      aria-label={t('words.moveDown', { text: card.text })}
+                      onClick={() => move(i, 1)}
+                    >
+                      ↓
+                    </button>
+                  </>
+                )}
                 <button
                   type="button"
                   className="icon-button"
@@ -90,27 +100,18 @@ export function CardsEditor({ cards, onChange, max, heading }: Props) {
           ))}
         </ol>
       )}
-      {cards.length < max && <NewCard onAdd={(card) => onChange([...cards, card])} />}
+      {!hideAdd && cards.length < max && <NewCard onAdd={(card) => onChange([...cards, card])} />}
     </>
   )
 }
 
 /** The panel for adding one card: choose a picture, write its word, add it. */
-export function NewCard({
-  onAdd,
-  title,
-  buttonLabel,
-}: {
-  onAdd: (card: Card) => void
-  title?: string
-  buttonLabel?: string
-}) {
+function NewCard({ onAdd }: { onAdd: (card: Card) => void }) {
   const { t } = useTranslation()
   const [text, setText] = useState('')
   const [picture, setPicture] = useState<Picture | null>(null)
   // Remount the picker after each card so its search starts empty.
   const [round, setRound] = useState(0)
-  const titleId = `new-card-${title ?? 'default'}`.replace(/\W+/g, '-')
 
   function add() {
     if (!picture || !text.trim()) return
@@ -121,8 +122,8 @@ export function NewCard({
   }
 
   return (
-    <section className="new-card" aria-labelledby={titleId}>
-      <h2 id={titleId}>{title ?? t('words.addCard')}</h2>
+    <section className="new-card" aria-labelledby="new-card-title">
+      <h2 id="new-card-title">{t('words.addCard')}</h2>
       <div className="new-card-body">
         <div className="step-preview">
           {picture ? (
@@ -156,7 +157,7 @@ export function NewCard({
       </div>
       <button type="button" className="action-button" disabled={!picture || !text.trim()} onClick={add}>
         <span aria-hidden="true">➕ </span>
-        {buttonLabel ?? t('words.addToList')}
+        {t('words.addToList')}
       </button>
     </section>
   )

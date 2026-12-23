@@ -3,15 +3,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../auth/AuthContext'
 import { PictureView } from '../../pictures/PictureView'
-import { MATERIAL_TYPES, useMaterials, type MaterialType } from './materials'
-
-const TYPE_EMOJI: Record<MaterialType, string> = {
-  agenda: '🗓️',
-  firstThen: '➡️',
-  workSystem: '🧺',
-  sequence: '🔢',
-  labels: '🏷️',
-}
+import { MATERIAL_TYPES, useMaterials } from './materials'
+import { MaterialThumb } from './MaterialThumb'
 
 export function TeacchPage() {
   const { t } = useTranslation()
@@ -30,23 +23,20 @@ export function TeacchPage() {
   }
 
   return (
-    <>
+    <div className="teacch">
       <h1>{t('modules.teacch.title')}</h1>
       <p className="subtitle">{t('teacch.subtitle')}</p>
-      <div className="notice">
-        <p>
-          <strong>{t('teacch.aboutTitle')}</strong> {t('teacch.about')}
-        </p>
-      </div>
+      <details className="help">
+        <summary>{t('teacch.aboutTitle')}</summary>
+        <p>{t('teacch.about')}</p>
+      </details>
 
       <h2>{t('teacch.createHeading')}</h2>
       <ul className="tile-grid">
         {MATERIAL_TYPES.map((type) => (
           <li key={type}>
             <Link to={`/teacch/nuevo/${type}`} className="tile">
-              <span className="tile-emoji" aria-hidden="true">
-                {TYPE_EMOJI[type]}
-              </span>
+              <MaterialThumb type={type} />
               <span className="tile-title">{t(`teacch.types.${type}.title`)}</span>
               <span className="tile-text">{t(`teacch.types.${type}.description`)}</span>
             </Link>
@@ -86,9 +76,7 @@ export function TeacchPage() {
                   {cover ? (
                     <PictureView picture={cover.picture} className="tile-picture" />
                   ) : (
-                    <span className="tile-emoji" aria-hidden="true">
-                      {TYPE_EMOJI[m.type]}
-                    </span>
+                    <MaterialThumb type={m.type} />
                   )}
                 </span>
                 <span className="tile-title">{m.title}</span>
@@ -98,6 +86,6 @@ export function TeacchPage() {
           )
         })}
       </ul>
-    </>
+    </div>
   )
 }

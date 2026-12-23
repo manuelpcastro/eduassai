@@ -2,7 +2,8 @@
 
 Este documento resume la información que se ha consultado para crear el módulo
 **Materiales TEACCH** (`#/teacch`), qué decisiones se han tomado a partir de ella
-y qué partes no tienen respaldo directo en las fuentes.
+y qué partes no tienen respaldo directo en las fuentes. Las decisiones de diseño
+de la interfaz están en [teacch-ux.md](teacch-ux.md).
 
 ## Qué es TEACCH
 
