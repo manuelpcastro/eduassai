@@ -2,7 +2,7 @@ import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { deviceStore, moveDeviceRecords, type RecordStore } from '../../data/records'
 import { getPhoto, savePhoto } from '../../lib/photos'
-import { PictureView } from './PictureView'
+import { PictureView } from '../../pictures/PictureView'
 import { SITUATIONS, type CustomScenario } from './situations'
 
 describe('device-only photos', () => {

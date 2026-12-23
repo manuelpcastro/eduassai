@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { findPictogram, pictogramUrl } from '../../lib/arasaac'
-import { getPhoto } from '../../lib/photos'
+import { findPictogram, pictogramUrl } from '../lib/arasaac'
+import { getPhoto } from '../lib/photos'
 import type { Picture } from './types'
 
 interface Props {

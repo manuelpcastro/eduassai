@@ -14,6 +14,10 @@
     "beforeAfter": {
       "title": "Ahora y después",
       "description": "Ver qué toca ahora y qué toca después."
+    },
+    "words": {
+      "title": "¿Cómo se llama?",
+      "description": "Ver un pictograma o una palabra y decirlo en voz alta."
     }
   },
   "beforeAfter": {
@@ -150,6 +154,76 @@
     "pictograms": {
       "title": "Pictogramas",
       "text": "Para buscar y mostrar pictogramas, tu navegador se conecta a ARASAAC (arasaac.org), del Gobierno de Aragón."
+    }
+  },
+  "words": {
+    "subtitle": "Elige una lista o crea una nueva. Puedes ocultar el pictograma o la palabra para que el niño o la niña lo diga.",
+    "myLists": "Mis listas",
+    "exampleLists": "Listas de ejemplo",
+    "create": "Crear una lista",
+    "createHint": "Elige los pictogramas y escribe sus nombres.",
+    "cardCount_one": "{{count}} tarjeta",
+    "cardCount_other": "{{count}} tarjetas",
+    "savedOnDevice": "Ahora se guardan solo en este dispositivo.",
+    "deviceItems_one": "Tienes {{count}} lista guardada solo en este dispositivo.",
+    "deviceItems_other": "Tienes {{count}} listas guardadas solo en este dispositivo.",
+    "loadError": "No se pudieron cargar tus listas. Revisa la conexión a internet.",
+    "showLabel": "Qué se ve",
+    "showPicture": "Pictograma",
+    "showText": "Palabra",
+    "hiddenPicture": "Pictograma oculto",
+    "hiddenText": "Palabra oculta",
+    "reveal": "Mostrar",
+    "previous": "Anterior",
+    "createTitle": "Crear una lista",
+    "editTitle": "Editar la lista",
+    "editorIntro": "Añade tarjetas: elige un pictograma o una foto y escribe su nombre.",
+    "listName": "Nombre de la lista (opcional)",
+    "listPlaceholder": "Ej.: En el cole",
+    "defaultTitle": "Mi lista",
+    "cardsInList_one": "{{count}} tarjeta en la lista",
+    "cardsInList_other": "{{count}} tarjetas en la lista",
+    "noCardsYet": "Todavía no hay tarjetas. Añade la primera abajo.",
+    "cardText": "Palabra de la tarjeta {{number}}",
+    "moveUp": "Subir: {{text}}",
+    "moveDown": "Bajar: {{text}}",
+    "removeCard": "Quitar: {{text}}",
+    "addCard": "Añadir una tarjeta",
+    "word": "Palabra",
+    "wordPlaceholder": "Ej.: Pelota",
+    "pictogramResults": "Pictogramas encontrados",
+    "addToList": "Añadir a la lista",
+    "missing": "Añade al menos una tarjeta para guardar la lista.",
+    "save": "Guardar la lista",
+    "confirmDelete": "¿Borrar esta lista?",
+    "examples": {
+      "home": {
+        "title": "En casa",
+        "cards": {
+          "house": "Casa",
+          "bed": "Cama",
+          "chair": "Silla",
+          "door": "Puerta"
+        }
+      },
+      "animals": {
+        "title": "Animales",
+        "cards": {
+          "dog": "Perro",
+          "cat": "Gato",
+          "bird": "Pájaro",
+          "fish": "Pez"
+        }
+      },
+      "food": {
+        "title": "Comida",
+        "cards": {
+          "apple": "Manzana",
+          "bread": "Pan",
+          "milk": "Leche",
+          "water": "Agua"
+        }
+      }
     }
   }
 }

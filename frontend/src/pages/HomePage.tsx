@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 /** Each learning module adds an entry here. */
-const MODULES = [{ path: '/antes-despues', key: 'beforeAfter', emoji: '⏳' }] as const
+const MODULES = [
+  { path: '/antes-despues', key: 'beforeAfter', emoji: '⏳' },
+  { path: '/pictogramas', key: 'words', emoji: '🗣️' },
+] as const
 
 export function HomePage() {
   const { t } = useTranslation()

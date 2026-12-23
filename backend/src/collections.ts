@@ -28,6 +28,20 @@ export const COLLECTIONS: Record<string, Record<string, CollectionDef>> = {
       maxRecords: 500,
     },
   },
+  words: {
+    list: {
+      schema: z
+        .object({
+          title: z.string().trim().min(1).max(80),
+          cards: z
+            .array(z.object({ text: z.string().trim().min(1).max(60), picture }).strict())
+            .min(1)
+            .max(100),
+        })
+        .strict(),
+      maxRecords: 500,
+    },
+  },
 }
 
 export function findCollection(module: string, kind: string): CollectionDef | undefined {

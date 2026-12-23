@@ -14,6 +14,10 @@
     "beforeAfter": {
       "title": "Now and next",
       "description": "See what happens now and what comes next."
+    },
+    "words": {
+      "title": "What's it called?",
+      "description": "See a pictogram or a word and say it out loud."
     }
   },
   "beforeAfter": {
@@ -150,6 +154,76 @@
     "pictograms": {
       "title": "Pictograms",
       "text": "To search and show pictograms, your browser connects to ARASAAC (arasaac.org), run by the Government of Aragon."
+    }
+  },
+  "words": {
+    "subtitle": "Choose a list or create a new one. You can hide the pictogram or the word so the child says it.",
+    "myLists": "My lists",
+    "exampleLists": "Example lists",
+    "create": "Create a list",
+    "createHint": "Choose the pictograms and write their names.",
+    "cardCount_one": "{{count}} card",
+    "cardCount_other": "{{count}} cards",
+    "savedOnDevice": "They are saved only on this device for now.",
+    "deviceItems_one": "You have {{count}} list saved only on this device.",
+    "deviceItems_other": "You have {{count}} lists saved only on this device.",
+    "loadError": "Could not load your lists. Check the internet connection.",
+    "showLabel": "What is shown",
+    "showPicture": "Pictogram",
+    "showText": "Word",
+    "hiddenPicture": "Hidden pictogram",
+    "hiddenText": "Hidden word",
+    "reveal": "Show",
+    "previous": "Previous",
+    "createTitle": "Create a list",
+    "editTitle": "Edit the list",
+    "editorIntro": "Add cards: choose a pictogram or a photo and write its name.",
+    "listName": "List name (optional)",
+    "listPlaceholder": "E.g. At school",
+    "defaultTitle": "My list",
+    "cardsInList_one": "{{count}} card in the list",
+    "cardsInList_other": "{{count}} cards in the list",
+    "noCardsYet": "No cards yet. Add the first one below.",
+    "cardText": "Word on card {{number}}",
+    "moveUp": "Move up: {{text}}",
+    "moveDown": "Move down: {{text}}",
+    "removeCard": "Remove: {{text}}",
+    "addCard": "Add a card",
+    "word": "Word",
+    "wordPlaceholder": "E.g. Ball",
+    "pictogramResults": "Pictograms found",
+    "addToList": "Add to the list",
+    "missing": "Add at least one card to save the list.",
+    "save": "Save the list",
+    "confirmDelete": "Delete this list?",
+    "examples": {
+      "home": {
+        "title": "At home",
+        "cards": {
+          "house": "House",
+          "bed": "Bed",
+          "chair": "Chair",
+          "door": "Door"
+        }
+      },
+      "animals": {
+        "title": "Animals",
+        "cards": {
+          "dog": "Dog",
+          "cat": "Cat",
+          "bird": "Bird",
+          "fish": "Fish"
+        }
+      },
+      "food": {
+        "title": "Food",
+        "cards": {
+          "apple": "Apple",
+          "bread": "Bread",
+          "milk": "Milk",
+          "water": "Water"
+        }
+      }
     }
   }
 }

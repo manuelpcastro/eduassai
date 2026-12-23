@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SpeakButton } from '../../components/SpeakButton'
 import { clearSlot, evaluate, newGame, placeCard, resetSlots, type Step } from './game'
-import { PictureView } from './PictureView'
+import { PictureView } from '../../pictures/PictureView'
 import { fullSentence } from './sentence'
 import type { PlayableScenario } from './types'
 

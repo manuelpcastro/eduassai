@@ -126,6 +126,29 @@ describe('API', () => {
     expect((await call('PUT', `${base}/not-a-uuid`, ALICE, { data: situation })).status).toBe(400)
   })
 
+  it('stores word lists, validating every card', async () => {
+    const lists = '/v1/records/words/list'
+    const list = {
+      title: 'En el cole',
+      cards: [
+        { text: 'Mesa', picture: { kind: 'arasaac', id: 4567 } },
+        { text: 'Mochila', picture: { kind: 'photo', photoId: '33333333-3333-4333-8333-333333333333' } },
+      ],
+    }
+    expect((await call('PUT', `${lists}/${id(5)}`, ALICE, { data: list })).status).toBe(200)
+    const res = (await (await call('GET', lists, ALICE)).json()) as { records: { data: unknown }[] }
+    expect(res.records[0].data).toEqual(list)
+
+    const bad = [
+      { ...list, cards: [] },
+      { ...list, cards: [{ text: '', picture: { kind: 'arasaac', id: 1 } }] },
+      { ...list, cards: [{ text: 'Foto', picture: { kind: 'photo', src: 'data:image/jpeg;base64,AAAA' } }] },
+    ]
+    for (const data of bad) {
+      expect((await call('PUT', `${lists}/${id(6)}`, ALICE, { data })).status).toBe(400)
+    }
+  })
+
   it('rejects unknown collections', async () => {
     expect((await call('GET', '/v1/records/nope/thing', ALICE)).status).toBe(404)
     expect((await call('PUT', `/v1/records/nope/thing/${id(3)}`, ALICE, { data: {} })).status).toBe(404)

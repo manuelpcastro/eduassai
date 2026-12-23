@@ -41,7 +41,7 @@ There is one table, `app.records`:
 | --- | --- |
 | `id` | UUID, chosen by the client so saves can be retried safely |
 | `owner_id` | the user's id from their sign-in token |
-| `module`, `kind` | which collection it belongs to, e.g. `beforeAfter` / `situation` |
+| `module`, `kind` | which collection it belongs to: `beforeAfter` / `situation`, `words` / `list` |
 | `data` | the record itself, as JSON |
 | `created_at`, `updated_at` | timestamps |
 

@@ -13,6 +13,7 @@ The interface is in **Spanish** by default and supports other languages
 | Module | Route | What it does |
 | --- | --- | --- |
 | Ahora y después | `#/antes-despues` | Two everyday actions in order: what happens now and what comes next (for example, "Ahora toca despertarse, después desayunar"). **Practicar**: the child places the cards. **Presentar**: shown already in order for a teacher or parent to explain, with the whole sentence read aloud. Parents and teachers can create their own situations with ARASAAC pictograms or their own photos (`#/antes-despues/crear`). |
+| ¿Cómo se llama? | `#/pictogramas` | Lists of cards (an ARASAAC pictogram or a device photo, plus its word). Teachers build and save their own lists. While showing them, the teacher can hide the pictogram or the word so the child says it, then reveal it. |
 
 Accounts are optional. Without one, custom situations are saved in the
 browser; signed-in users get them saved privately in their account. Photos
