@@ -132,6 +132,17 @@ módulo (3,5, 5 y 7 cm; A4; consejo de plastificar) son decisiones prácticas y 
 pueden cambiar en cada material. Conviene revisarlos con logopedas o terapeutas
 ocupacionales.
 
+## Emojis y otros alfabetos en el PDF
+
+La letra incluida en el PDF solo tiene caracteres de Europa occidental. Las
+palabras con emojis o en otros alfabetos (ucraniano, polaco, árabe, chino…) las
+dibuja el navegador y se colocan como imagen, para que se puedan usar materiales
+en la lengua de cada familia. Los emojis tienen el aspecto propio de cada
+dispositivo, y esas palabras no se pueden seleccionar como texto. Si una palabra
+es muy larga, se reduce el tamaño de letra en lugar de cortarla.
+
+![Agenda con emojis y varios alfabetos](teacch/img/otros-alfabetos.png)
+
 ## Pictogramas y licencia
 
 Los pictogramas son de ARASAAC (Sergio Palao, Gobierno de Aragón) con licencia

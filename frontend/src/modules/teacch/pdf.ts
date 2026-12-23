@@ -2,6 +2,7 @@ import { jsPDF } from 'jspdf'
 import { pictogramUrl } from '../../lib/arasaac'
 import { getPhoto } from '../../lib/photos'
 import type { Picture } from '../../pictures/types'
+import { drawTextImage, fitsPdfFont } from './textImage'
 import {
   COLOR_HEX,
   FINISHED_PICTOGRAM,
@@ -51,7 +52,7 @@ const downloaded = new Map<number, LoadedImage>()
 /**
  * Fetches a picture for the PDF. ARASAAC serves its pictograms with
  * Access-Control-Allow-Origin: *, so they can be embedded from the browser.
- * Emoji can't be drawn in a PDF; those cards print their word only.
+ * Emoji are drawn by the browser and placed as an image.
  */
 export async function loadPicture(picture: Picture): Promise<LoadedImage | null> {
   try {
@@ -63,6 +64,10 @@ export async function loadPicture(picture: Picture): Promise<LoadedImage | null>
       const image: LoadedImage = { data: await blobToDataUrl(await res.blob()), format: 'PNG' }
       downloaded.set(picture.id, image)
       return image
+    }
+    if (picture.kind === 'emoji') {
+      const image = drawTextImage(picture.emoji, 50, 110, 1)
+      return image && { data: image.data, format: 'PNG' }
     }
     if (picture.kind === 'photo') {
       const src = 'src' in picture ? picture.src : getPhoto(picture.photoId)
@@ -137,7 +142,10 @@ class Sheet {
     let top = MARGIN
     if (heading) {
       this.doc.setFont('helvetica', 'bold').setFontSize(18).setTextColor(INK)
-      this.doc.text(heading, MARGIN, MARGIN + 6)
+      const text = heading.normalize('NFC')
+      const image = fitsPdfFont(text) ? null : drawTextImage(text, w - 2 * MARGIN, 18, 1, 'left')
+      if (image) this.doc.addImage(image.data, 'PNG', MARGIN, MARGIN, image.width, image.height, undefined, 'FAST')
+      else this.doc.text(text, MARGIN, MARGIN + 6)
       top += HEADER
     }
     if (hint) {
@@ -182,10 +190,26 @@ class Sheet {
     return this.opts.textPosition === 'none' ? 0 : FONT[size] * PT * 1.25 * 2 + 2
   }
 
-  words(s: string, cx: number, y: number, width: number, size: number) {
+  /** Centred bold text starting at y, shrunk if needed so that no word is lost. */
+  words(s: string, cx: number, y: number, width: number, points: number, maxLines = 2) {
     const doc = this.doc
-    doc.setFont('helvetica', 'bold').setFontSize(size).setTextColor(INK)
-    const lines = (doc.splitTextToSize(this.text(s), width) as string[]).slice(0, 2)
+    const text = this.text(s).normalize('NFC')
+    if (!fitsPdfFont(text)) {
+      const image = drawTextImage(text, width, points, maxLines)
+      if (image) {
+        doc.addImage(image.data, 'PNG', cx - width / 2, y, image.width, image.height, undefined, 'FAST')
+        return
+      }
+    }
+    doc.setFont('helvetica', 'bold').setTextColor(INK)
+    let size = points
+    let lines: string[]
+    for (;;) {
+      doc.setFontSize(size)
+      lines = doc.splitTextToSize(text, width) as string[]
+      if (lines.length <= maxLines || size <= 6) break
+      size -= 1
+    }
     doc.text(lines, cx, y, { align: 'center', baseline: 'top', lineHeightFactor: 1.25 })
   }
 
@@ -472,12 +496,7 @@ function renderLabels(sheet: Sheet, m: Material) {
     const picY = area.y + 14 + 8
     if (img) sheet.picture(img, area.x + (area.w - picBox) / 2, picY, picBox, picBox)
     if (textH > 0 || !img) {
-      doc.setFont('helvetica', 'bold').setFontSize(fontSize).setTextColor(INK)
-      doc.text(sheet.text(item.text), area.x + area.w / 2, picY + picBox + 4, {
-        align: 'center',
-        baseline: 'top',
-        maxWidth: area.w - 10,
-      })
+      sheet.words(item.text, area.x + area.w / 2, picY + picBox + 4, area.w - 10, fontSize, 1)
     }
   })
 }

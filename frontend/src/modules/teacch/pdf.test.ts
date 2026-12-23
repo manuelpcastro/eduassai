@@ -3,6 +3,7 @@ import i18n from '../../i18n'
 import { defaultOptions, type Material, type MaterialType } from './materials'
 import { buildMaterialPdf, pdfFileName, type ImageLoader } from './pdf'
 import { pdfText } from './pdfText'
+import { fitsPdfFont } from './textImage'
 
 // A 2x2 white PNG stands in for every pictogram.
 const PNG =
@@ -69,6 +70,18 @@ describe('buildMaterialPdf', () => {
   it('still prints the words when a pictogram cannot be downloaded', async () => {
     const { text } = await build(material('sequence', { uppercase: false }), async () => null)
     expect(text).toContain('Tarea 2')
+  })
+
+  it('shrinks a long word instead of cutting it', async () => {
+    const m = material('sequence', { size: 's' }, 1)
+    m.items[0].text = 'Recoger todos los juguetes de la alfombra y guardarlos bien'
+    const { text } = await build(m)
+    expect(text).toContain('BIEN')
+  })
+
+  it('knows which texts the PDF font can print', () => {
+    for (const ok of ['Mañana ¿sí? ¡Adiós!', 'Plaça', 'Größe']) expect(fitsPdfFont(ok)).toBe(true)
+    for (const no of ['Comer 🍎', 'Обед', 'łóżko', 'أكل']) expect(fitsPdfFont(no)).toBe(false)
   })
 
   it('makes a safe file name', () => {
