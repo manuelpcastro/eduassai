@@ -18,6 +18,10 @@
     "words": {
       "title": "What's it called?",
       "description": "See a pictogram or a word and say it out loud."
+    },
+    "teacch": {
+      "title": "TEACCH materials",
+      "description": "Create visual schedules, work systems and other visual supports, and print them as PDF."
     }
   },
   "beforeAfter": {
@@ -107,7 +111,10 @@
     "saveErrorAccount": "Could not save. Check the internet connection and try again.",
     "storageAccount": "Saved in your account. Only you can see it.",
     "photoPrivacy": "Photos stay on this device only. They are never uploaded.",
-    "photoMissing": "This photo is on another device. Choose another picture."
+    "photoMissing": "This photo is on another device. Choose another picture.",
+    "suggestions": "Common pictograms",
+    "showMore": "Show {{count}} more",
+    "writeWord": "Write the word"
   },
   "account": {
     "savedOnDevice": "They are saved only on this device for now.",
@@ -225,5 +232,184 @@
         }
       }
     }
+  },
+  "teacch": {
+    "subtitle": "Choose the material you need, add pictograms and download a print-ready PDF.",
+    "aboutTitle": "What is TEACCH?",
+    "about": "A structured teaching approach from the University of North Carolina. It organises space, time and tasks with visual supports so students know where to be, what to do, how much, when it ends and what comes next.",
+    "createHeading": "Create a material",
+    "myMaterials": "My materials",
+    "noMaterials": "You haven't saved any materials yet.",
+    "savedOnDevice": "They are saved only on this device for now.",
+    "deviceItems_one": "You have {{count}} material saved only on this device.",
+    "deviceItems_other": "You have {{count}} materials saved only on this device.",
+    "loadError": "Could not load your materials. Check the internet connection.",
+    "types": {
+      "agenda": {
+        "title": "Visual schedule",
+        "description": "The day's activities in order: where to go and when.",
+        "exampleTitle": "Today's schedule",
+        "how": "Choose the form the student understands even on their worst day (object, photo, pictogram or word) and how many activities to show at once. When an activity ends, move its card to FINISHED or cross it out."
+      },
+      "firstThen": {
+        "title": "First / Then",
+        "description": "A two-step board: what comes first and what comes next.",
+        "exampleTitle": "First and then",
+        "how": "Useful when a full schedule is too much. Put the task first and something they enjoy next, so they can see when it comes."
+      },
+      "workSystem": {
+        "title": "Work system",
+        "description": "A strip of symbols and tray labels: what work, how much, when it ends and what comes next.",
+        "exampleTitle": "Work system",
+        "how": "Stick the strip on the desk. The student takes the first symbol, finds the tray with the same symbol, does the task and puts it in FINISHED. When no symbols are left, the last card says what comes next."
+      },
+      "sequence": {
+        "title": "Step sequence",
+        "description": "The steps of a task or routine, numbered and in order.",
+        "exampleTitle": "Washing hands",
+        "how": "Place the sequence where the task happens (for example, by the sink). It is followed left to right or top to bottom; each finished step can go to FINISHED."
+      },
+      "labels": {
+        "title": "Area signs",
+        "description": "Large signs for each area of the classroom or school.",
+        "exampleTitle": "Classroom areas",
+        "how": "Put a sign in each area to show clearly where each one begins. Use the same colour for signs in the same space or floor."
+      }
+    },
+    "howTitle": "How to use it",
+    "materialName": "Sheet title (optional)",
+    "options": {
+      "orientation": "Orientation",
+      "orientations": {
+        "vertical": "Top to bottom",
+        "horizontal": "Left to right"
+      },
+      "size": "Pictogram size",
+      "sizes": {
+        "s": "Small (3.5 cm)",
+        "m": "Medium (5 cm)",
+        "l": "Large (7 cm)"
+      },
+      "textPosition": "Word",
+      "symbolNames": "Colour or shape name",
+      "textPositions": {
+        "below": "Below",
+        "above": "Above",
+        "none": "No word"
+      },
+      "uppercase": "Words in CAPITALS",
+      "finished": "Add a FINISHED box",
+      "cutouts": "Cut-out cards (for velcro)",
+      "firstThenLabels": "Headings",
+      "taskCount": "Number of tasks",
+      "symbols": "Matching symbols",
+      "symbol": {
+        "numbers": "Numbers",
+        "colors": "Colours",
+        "shapes": "Shapes"
+      },
+      "perPage": "Signs per page",
+      "perPages": {
+        "1": "One (landscape)",
+        "2": "Two (portrait)"
+      },
+      "color": "Band colour"
+    },
+    "cardsHeading_one": "{{count}} card (up to {{max}})",
+    "cardsHeading_other": "{{count}} cards (up to {{max}})",
+    "useExample": "Use the example",
+    "fromMyLists": "Add from my lists",
+    "chooseList": "Choose a list…",
+    "nextTitle": "What comes after the work?",
+    "nextHint": "Tap a pictogram. It goes at the end of the strip (optional).",
+    "missing_one": "Add {{count}} card to continue.",
+    "missing_other": "Add {{count}} cards to continue.",
+    "download": "Download PDF",
+    "save": "Save",
+    "saved": "Saved.",
+    "making": "Preparing the PDF…",
+    "pdfError": "Could not create the PDF. Check the internet connection (pictograms are downloaded from ARASAAC).",
+    "printTip": "Tip: print on A4 at actual size, laminate the sheets and put velcro behind the cards and on the board spaces.",
+    "confirmDelete": "Delete this material?",
+    "colors": {
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "purple": "Purple",
+      "pink": "Pink",
+      "brown": "Brown"
+    },
+    "shapes": {
+      "circle": "Circle",
+      "square": "Square",
+      "triangle": "Triangle",
+      "star": "Star",
+      "diamond": "Diamond",
+      "hexagon": "Hexagon",
+      "cross": "Cross",
+      "heart": "Heart"
+    },
+    "examples": {
+      "school": "Arrive at school",
+      "assembly": "Circle time",
+      "work": "Work",
+      "break": "Break",
+      "eat": "Eat",
+      "home": "Go home",
+      "play": "Play",
+      "tapOn": "Turn on the tap",
+      "wet": "Wet your hands",
+      "soap": "Soap up",
+      "tapOff": "Turn off the tap",
+      "dry": "Dry your hands",
+      "rest": "Rest",
+      "computer": "Computer"
+    },
+    "pdf": {
+      "finished": "Finished",
+      "first": "First",
+      "now": "Now",
+      "then": "Then",
+      "next": "Next",
+      "cutoutsTitle": "Cards to cut out",
+      "cutoutsHint": "Cut along the dotted line, laminate and put velcro on the back.",
+      "stripHint": "Work strip: cut out the symbols and stick them in order with velcro on the desk.",
+      "traysTitle": "Tray labels",
+      "traysHint": "Stick each label on a task tray. FINISHED goes on the box for completed work.",
+      "attribution": "Pictograms: Sergio Palao. Source: ARASAAC (arasaac.org). Licence: CC BY-NC-SA. Owner: Government of Aragon (Spain). Made with EduAssAI."
+    },
+    "stepCards": "Choose the cards",
+    "stepWork": "Set up the work",
+    "stepDesign": "Adjust the design",
+    "stepPrint": "Check the sheet",
+    "tapToAdd": "Tap a pictogram to add it. You can change its word and order afterwards.",
+    "full": "All the cards are in (maximum {{max}}). Remove one to add another.",
+    "missingWord": "Write the missing word on a card.",
+    "missingPhoto": "A photo is missing because it is on another device.",
+    "added": "Added: {{text}}.",
+    "removed": "Removed: {{text}}.",
+    "photo": "photo",
+    "exampleUsed": "Example loaded. Change anything you like.",
+    "undo": "Undo",
+    "undone": "Undone.",
+    "unsaved": "Unsaved changes.",
+    "ready": "All set.",
+    "saving": "Saving…",
+    "downloaded": "PDF downloaded: {{file}}",
+    "recovered": "We recovered your unfinished work.",
+    "startOver": "Start over",
+    "backToSaved": "Back to the saved version",
+    "discarded": "Draft discarded.",
+    "previewEmpty": "The sheet will appear here exactly as it prints.",
+    "previewFailed": "The sheet cannot be shown here, but you can download the PDF.",
+    "missingPictures_one": "{{count}} pictogram could not be downloaded: the sheet shows only its word. Check the connection.",
+    "missingPictures_other": "{{count}} pictograms could not be downloaded: the sheet shows only their words. Check the connection.",
+    "sheet": "Sheet {{current}} of {{total}}",
+    "previousSheet": "Previous sheet",
+    "nextSheet": "Next sheet",
+    "deleteMaterial": "Delete this material",
+    "storageDevice": "Saved only on this device."
   }
 }

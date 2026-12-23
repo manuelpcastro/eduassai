@@ -64,6 +64,33 @@ select {
   white-space: nowrap;
 }
 
+/* ---------- Icons ---------- */
+
+.icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action-button .icon {
+  margin-right: 0.4rem;
+}
+
+.icon-button.delete {
+  color: #b3261e;
+}
+
+.icon-button.delete:hover {
+  border-color: #b3261e;
+  background: #fbeceb;
+}
+
 /* ---------- Layout ---------- */
 
 .top-bar {
@@ -275,6 +302,7 @@ h2 {
 
 .secondary-button {
   display: inline-flex;
+  gap: 0.4rem;
   align-items: center;
   justify-content: center;
   flex: none;
@@ -290,7 +318,7 @@ h2 {
 }
 
 .secondary-button.danger {
-  color: #8a3b2e;
+  color: #b3261e;
 }
 
 .search-status,
@@ -644,6 +672,7 @@ h2 {
 
 .header-button {
   display: inline-flex;
+  gap: 0.4rem;
   align-items: center;
   min-height: 48px;
   padding: 0 0.9rem;
@@ -1021,5 +1050,505 @@ h2 {
   }
   .card-list-item {
     flex-wrap: wrap;
+  }
+  /* Picture and word share the first line; the buttons go below. */
+  .card-list-text {
+    flex: 1 1 calc(100% - 90px);
+  }
+  .card-list-buttons {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Materiales TEACCH ----------
+ * Guidelines behind these rules: docs/teacch-ux.md.
+ * --outline draws the edge of anything that can be pressed or typed in, and
+ * has at least 3:1 contrast; --border stays for decoration.
+ */
+
+.teacch {
+  --outline: #7a7466;
+  /* Darker than --accent: text on the cream background needs 4.5:1. */
+  --link: #33695c;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+}
+
+.page:has(.teacch-editor) {
+  max-width: 1280px;
+}
+
+.teacch .field input,
+.teacch select,
+.teacch .secondary-button,
+.teacch .icon-button,
+.teacch .picto-option,
+.teacch .choice-option,
+.teacch .tile {
+  border-color: var(--outline);
+}
+
+.teacch .tile:hover,
+.teacch .picto-option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.breadcrumb {
+  margin: 0 0 var(--space-1);
+  font-size: 0.9rem;
+}
+
+.teacch .secondary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: none;
+  background: none;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.text-button.danger {
+  color: #b3261e;
+}
+
+.help summary {
+  display: inline-block;
+  padding: 0.5rem 0;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.help summary::before {
+  content: '＋ ';
+}
+
+.help[open] summary::before {
+  content: '－ ';
+}
+
+.help p {
+  max-width: 65ch;
+  margin: 0 0 var(--space-1);
+}
+
+.material-thumb {
+  width: 120px;
+  height: 108px;
+}
+
+.thumb-card {
+  fill: #fff;
+  stroke: #55636b;
+  stroke-width: 2;
+}
+
+.thumb-done {
+  fill: #e6e2d6;
+  stroke: #55636b;
+  stroke-width: 2;
+}
+
+.thumb-now {
+  fill: var(--before-border);
+}
+
+.thumb-then {
+  fill: var(--after-border);
+}
+
+.thumb-ink {
+  fill: var(--text);
+}
+
+.thumb-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.thumb-text {
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--text);
+}
+
+.recovered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.recovered p {
+  margin: 0;
+}
+
+/* Form and sheet: one column on phones, side by side when there is room. */
+.panes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form-pane {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.preview-pane {
+  min-width: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.step > * {
+  margin: 0;
+}
+
+.step h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.step .card-list-item {
+  background: var(--bg);
+}
+
+.step > .secondary-button,
+.step > .text-button {
+  align-self: flex-start;
+}
+
+.step h3 {
+  font-size: 1.1rem;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.step-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.picto-heading {
+  margin: 0 0 var(--space-1);
+}
+
+.picto-results.with-captions {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  max-height: none;
+  overflow: visible;
+}
+
+.with-captions .picto-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.with-captions .picto-option img {
+  width: 80px;
+  height: 80px;
+}
+
+.picto-caption {
+  font-size: 0.8rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.row-label {
+  flex: none;
+  min-width: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.choice {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.choice legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+}
+
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.choice-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  min-width: 48px;
+  justify-content: center;
+  padding: 0 0.9rem;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-option:has(input:focus-visible) {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Selected: a tick as well as the colour. */
+.choice-option.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.choice-option.is-selected::before {
+  content: '✓';
+}
+
+.swatch {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--outline);
+}
+
+.swatches {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.shapes {
+  display: block;
+  width: 54px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+}
+
+.inline-field select {
+  font: inherit;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 0 0.8rem;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.sheet,
+.sheet-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: var(--space-2);
+  background: #e4dfd2;
+  border-radius: 12px;
+}
+
+.sheet canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+.sheet-empty {
+  flex-direction: column;
+  text-align: center;
+}
+
+.sheet-empty p {
+  margin: var(--space-1) 0 0;
+}
+
+.sheet-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-3);
+  padding: 12px var(--space-2);
+  background: var(--surface);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.action-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  flex: 1 1 220px;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Keep whatever has the keyboard focus clear of the bar at the bottom. */
+html:has(.action-bar) {
+  scroll-padding-bottom: 180px;
+}
+
+@media (min-width: 1000px) {
+  .panes {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+  .preview-pane {
+    position: sticky;
+    top: var(--space-2);
+  }
+  .sheet canvas {
+    max-height: calc(100vh - 470px);
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Number, picture and word on one line. */
+  .teacch .card-list-item {
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+  .teacch .card-list-picture {
+    width: 56px;
+    height: 56px;
+  }
+  .teacch .card-list-text input {
+    padding: 0 0.5rem;
+  }
+  .teacch .card-list-text {
+    flex: 1 1 140px;
+  }
+  .step {
+    padding: var(--space-2);
+  }
+  .with-captions.picto-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .action-bar {
+    margin-inline: -1rem;
+    padding: var(--space-1) var(--space-2);
+    border-radius: 0;
+    border-width: 2px 0 0;
+  }
+  .action-status {
+    flex-basis: 100%;
+    min-height: 32px;
+  }
+  .action-buttons {
+    width: 100%;
+  }
+  .action-buttons button {
+    flex: 1;
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+  }
+  .action-buttons .action-button {
+    flex: 1.5;
   }
 }

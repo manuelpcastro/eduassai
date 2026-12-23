@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 const MODULES = [
   { path: '/antes-despues', key: 'beforeAfter', emoji: '⏳' },
   { path: '/pictogramas', key: 'words', emoji: '🗣️' },
+  { path: '/teacch', key: 'teacch', emoji: '🖨️' },
 ] as const
 
 export function HomePage() {

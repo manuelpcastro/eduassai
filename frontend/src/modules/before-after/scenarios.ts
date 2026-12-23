@@ -3,11 +3,12 @@ import type { PlayableScenario } from './types'
 
 /**
  * Built-in before/after scenarios. Texts live in the locale files under
- * `scenarios.<id>.{title,before,after}`. Pictures come from ARASAAC: the
- * keywords (Spanish) are tried in order, and the emoji is the offline fallback.
+ * `scenarios.<id>.{title,before,after}`. Pictures are ARASAAC pictograms,
+ * chosen and checked by hand (a keyword search can return unrelated ones);
+ * the emoji shows when they can't load.
  */
 interface StepDef {
-  keywords: readonly string[]
+  pictogram: number
   emoji: string
 }
 
@@ -20,18 +21,18 @@ export interface Scenario {
 export const SCENARIOS: Scenario[] = [
   {
     id: 'wakeBreakfast',
-    before: { keywords: ['despertarse', 'despertar'], emoji: '⏰' },
-    after: { keywords: ['desayunar'], emoji: '🥣' },
+    before: { pictogram: 8988, emoji: '⏰' },
+    after: { pictogram: 4625, emoji: '🥣' },
   },
   {
     id: 'eatBrush',
-    before: { keywords: ['comer'], emoji: '🍎' },
-    after: { keywords: ['lavarse los dientes', 'cepillarse los dientes'], emoji: '🪥' },
+    before: { pictogram: 2349, emoji: '🍎' },
+    after: { pictogram: 2326, emoji: '🪥' },
   },
   {
     id: 'seedFlower',
-    before: { keywords: ['plantar', 'semilla'], emoji: '🌱' },
-    after: { keywords: ['flor'], emoji: '🌻' },
+    before: { pictogram: 2828, emoji: '🌱' },
+    after: { pictogram: 3102, emoji: '🌻' },
   },
 ]
 
@@ -39,7 +40,7 @@ export function toPlayable(s: Scenario, t: TFunction): PlayableScenario {
   return {
     id: s.id,
     title: t(`scenarios.${s.id}.title`),
-    before: { text: t(`scenarios.${s.id}.before`), picture: { kind: 'arasaacSearch', ...s.before } },
-    after: { text: t(`scenarios.${s.id}.after`), picture: { kind: 'arasaacSearch', ...s.after } },
+    before: { text: t(`scenarios.${s.id}.before`), picture: { kind: 'arasaac', id: s.before.pictogram, emoji: s.before.emoji } },
+    after: { text: t(`scenarios.${s.id}.after`), picture: { kind: 'arasaac', id: s.after.pictogram, emoji: s.after.emoji } },
   }
 }

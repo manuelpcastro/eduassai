@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../components/Icon'
 import { newRecordId } from '../../data/records'
 import { deletePhoto, getPhoto } from '../../lib/photos'
 import { useSituations, type CustomScenario } from './situations'
@@ -108,7 +109,7 @@ function Editor({ existing }: { existing: CustomScenario | undefined }) {
         </Link>
         {existing && (
           <button type="button" className="secondary-button danger" disabled={busy} onClick={remove}>
-            <span aria-hidden="true">🗑️ </span>
+            <Icon name="delete" />
             {t('editor.delete')}
           </button>
         )}

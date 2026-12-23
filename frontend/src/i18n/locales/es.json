@@ -18,6 +18,10 @@
     "words": {
       "title": "¿Cómo se llama?",
       "description": "Ver un pictograma o una palabra y decirlo en voz alta."
+    },
+    "teacch": {
+      "title": "Materiales TEACCH",
+      "description": "Crear agendas, sistemas de trabajo y otros apoyos visuales, e imprimirlos en PDF."
     }
   },
   "beforeAfter": {
@@ -107,7 +111,10 @@
     "saveErrorAccount": "No se pudo guardar. Revisa la conexión a internet e inténtalo otra vez.",
     "storageAccount": "Se guarda en tu cuenta. Solo tú puedes verlo.",
     "photoPrivacy": "Las fotos se quedan solo en este dispositivo. No se suben a internet.",
-    "photoMissing": "Esta foto está en otro dispositivo. Elige otra imagen."
+    "photoMissing": "Esta foto está en otro dispositivo. Elige otra imagen.",
+    "suggestions": "Pictogramas habituales",
+    "showMore": "Ver {{count}} más",
+    "writeWord": "Escribe la palabra"
   },
   "account": {
     "savedOnDevice": "Ahora se guardan solo en este dispositivo.",
@@ -225,5 +232,184 @@
         }
       }
     }
+  },
+  "teacch": {
+    "subtitle": "Elige qué material necesitas, añade los pictogramas y descarga un PDF listo para imprimir.",
+    "aboutTitle": "¿Qué es TEACCH?",
+    "about": "Es un enfoque de enseñanza estructurada creado en la Universidad de Carolina del Norte. Organiza el espacio, el tiempo y las tareas con apoyos visuales para que el alumnado sepa dónde estar, qué hacer, cuánto, cuándo termina y qué viene después.",
+    "createHeading": "Crear un material",
+    "myMaterials": "Mis materiales",
+    "noMaterials": "Todavía no has guardado ningún material.",
+    "savedOnDevice": "Ahora se guardan solo en este dispositivo.",
+    "deviceItems_one": "Tienes {{count}} material guardado solo en este dispositivo.",
+    "deviceItems_other": "Tienes {{count}} materiales guardados solo en este dispositivo.",
+    "loadError": "No se pudieron cargar tus materiales. Revisa la conexión a internet.",
+    "types": {
+      "agenda": {
+        "title": "Agenda visual",
+        "description": "Las actividades del día en orden: dónde ir y cuándo.",
+        "exampleTitle": "Agenda de hoy",
+        "how": "Elige la forma que el alumno entienda incluso en su peor día (objeto, foto, pictograma o palabra) y cuántas actividades ver a la vez: una sola, unas pocas o el día entero. Cuando termina una actividad, pasa su tarjeta a TERMINADO o táchala."
+      },
+      "firstThen": {
+        "title": "Primero / Después",
+        "description": "Un tablero de dos pasos: lo que toca primero y lo que viene después.",
+        "exampleTitle": "Primero y después",
+        "how": "Útil cuando una agenda completa es demasiado. Pon primero la tarea y después algo que le guste, para que vea cuándo llega."
+      },
+      "workSystem": {
+        "title": "Sistema de trabajo",
+        "description": "Tira de símbolos y etiquetas de bandejas: qué trabajo, cuánto, cuándo termino y qué viene después.",
+        "exampleTitle": "Sistema de trabajo",
+        "how": "Pega la tira en la mesa. El alumno quita el primer símbolo, busca la bandeja con el mismo símbolo, hace la tarea y la deja en TERMINADO. Cuando no quedan símbolos, la última tarjeta dice qué viene después."
+      },
+      "sequence": {
+        "title": "Secuencia de pasos",
+        "description": "Los pasos de una tarea o rutina, numerados y en orden.",
+        "exampleTitle": "Lavarse las manos",
+        "how": "Coloca la secuencia donde se hace la tarea (por ejemplo, junto al lavabo). Se sigue de izquierda a derecha o de arriba abajo; cada paso hecho puede pasar a TERMINADO."
+      },
+      "labels": {
+        "title": "Señales de zonas",
+        "description": "Carteles grandes para cada zona del aula o del centro.",
+        "exampleTitle": "Zonas del aula",
+        "how": "Pon un cartel en cada zona para marcar claramente dónde empieza cada una. Usa el mismo color para las señales de un mismo espacio o planta."
+      }
+    },
+    "howTitle": "¿Cómo se usa?",
+    "materialName": "Título de la hoja (opcional)",
+    "options": {
+      "orientation": "Orientación",
+      "orientations": {
+        "vertical": "De arriba abajo",
+        "horizontal": "De izquierda a derecha"
+      },
+      "size": "Tamaño del pictograma",
+      "sizes": {
+        "s": "Pequeño (3,5 cm)",
+        "m": "Mediano (5 cm)",
+        "l": "Grande (7 cm)"
+      },
+      "textPosition": "Palabra",
+      "symbolNames": "Nombre del color o forma",
+      "textPositions": {
+        "below": "Debajo",
+        "above": "Encima",
+        "none": "Sin palabra"
+      },
+      "uppercase": "Palabras en MAYÚSCULAS",
+      "finished": "Añadir casilla de TERMINADO",
+      "cutouts": "Tarjetas recortables (para velcro)",
+      "firstThenLabels": "Rótulos",
+      "taskCount": "Número de tareas",
+      "symbols": "Símbolos para emparejar",
+      "symbol": {
+        "numbers": "Números",
+        "colors": "Colores",
+        "shapes": "Formas"
+      },
+      "perPage": "Carteles por página",
+      "perPages": {
+        "1": "Uno (horizontal)",
+        "2": "Dos (vertical)"
+      },
+      "color": "Color de la banda"
+    },
+    "cardsHeading_one": "{{count}} tarjeta (máximo {{max}})",
+    "cardsHeading_other": "{{count}} tarjetas (máximo {{max}})",
+    "useExample": "Usar el ejemplo",
+    "fromMyLists": "Añadir desde mis listas",
+    "chooseList": "Elige una lista…",
+    "nextTitle": "¿Qué viene después del trabajo?",
+    "nextHint": "Toca un pictograma. Va al final de la tira (opcional).",
+    "missing_one": "Añade {{count}} tarjeta para continuar.",
+    "missing_other": "Añade {{count}} tarjetas para continuar.",
+    "download": "Descargar PDF",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "making": "Preparando el PDF…",
+    "pdfError": "No se pudo crear el PDF. Revisa la conexión a internet (los pictogramas se descargan de ARASAAC).",
+    "printTip": "Consejo: imprime en A4 a tamaño real, plastifica las hojas y pon velcro detrás de las tarjetas y en los huecos del tablero.",
+    "confirmDelete": "¿Borrar este material?",
+    "colors": {
+      "red": "Rojo",
+      "blue": "Azul",
+      "green": "Verde",
+      "yellow": "Amarillo",
+      "orange": "Naranja",
+      "purple": "Morado",
+      "pink": "Rosa",
+      "brown": "Marrón"
+    },
+    "shapes": {
+      "circle": "Círculo",
+      "square": "Cuadrado",
+      "triangle": "Triángulo",
+      "star": "Estrella",
+      "diamond": "Rombo",
+      "hexagon": "Hexágono",
+      "cross": "Cruz",
+      "heart": "Corazón"
+    },
+    "examples": {
+      "school": "Llegar al cole",
+      "assembly": "Asamblea",
+      "work": "Trabajar",
+      "break": "Recreo",
+      "eat": "Comer",
+      "home": "Ir a casa",
+      "play": "Jugar",
+      "tapOn": "Abrir el grifo",
+      "wet": "Mojarse las manos",
+      "soap": "Enjabonarse",
+      "tapOff": "Cerrar el grifo",
+      "dry": "Secarse las manos",
+      "rest": "Descanso",
+      "computer": "Ordenador"
+    },
+    "pdf": {
+      "finished": "Terminado",
+      "first": "Primero",
+      "now": "Ahora",
+      "then": "Después",
+      "next": "Después",
+      "cutoutsTitle": "Tarjetas para recortar",
+      "cutoutsHint": "Recorta por la línea de puntos, plastifica y pon velcro detrás.",
+      "stripHint": "Tira de trabajo: recorta los símbolos y pégalos en orden con velcro sobre la mesa.",
+      "traysTitle": "Etiquetas para las bandejas",
+      "traysHint": "Pega cada etiqueta en una bandeja de tareas. La de TERMINADO va en la caja del trabajo acabado.",
+      "attribution": "Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España). Creado con EduAssAI."
+    },
+    "stepCards": "Elige las tarjetas",
+    "stepWork": "Prepara el trabajo",
+    "stepDesign": "Ajusta el diseño",
+    "stepPrint": "Revisa la hoja",
+    "tapToAdd": "Toca un pictograma para añadirlo. Después puedes cambiar la palabra y el orden.",
+    "full": "Ya están todas las tarjetas (máximo {{max}}). Quita una si quieres poner otra.",
+    "missingWord": "Escribe la palabra que falta en una tarjeta.",
+    "missingPhoto": "Falta una foto que está en otro dispositivo.",
+    "added": "Añadido: {{text}}.",
+    "removed": "Quitado: {{text}}.",
+    "photo": "foto",
+    "exampleUsed": "Ejemplo cargado. Puedes cambiar lo que quieras.",
+    "undo": "Deshacer",
+    "undone": "Deshecho.",
+    "unsaved": "Cambios sin guardar.",
+    "ready": "Todo listo.",
+    "saving": "Guardando…",
+    "downloaded": "PDF descargado: {{file}}",
+    "recovered": "Hemos recuperado lo que dejaste a medias.",
+    "startOver": "Empezar de cero",
+    "backToSaved": "Volver a la versión guardada",
+    "discarded": "Borrador descartado.",
+    "previewEmpty": "Aquí verás la hoja tal como se imprime.",
+    "previewFailed": "No se puede mostrar la hoja aquí, pero puedes descargar el PDF.",
+    "missingPictures_one": "No se ha podido descargar {{count}} pictograma: en la hoja solo sale su palabra. Revisa la conexión.",
+    "missingPictures_other": "No se han podido descargar {{count}} pictogramas: en la hoja solo salen sus palabras. Revisa la conexión.",
+    "sheet": "Hoja {{current}} de {{total}}",
+    "previousSheet": "Hoja anterior",
+    "nextSheet": "Hoja siguiente",
+    "deleteMaterial": "Borrar este material",
+    "storageDevice": "Se guarda solo en este dispositivo."
   }
 }
