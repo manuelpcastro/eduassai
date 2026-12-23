@@ -2,12 +2,10 @@ import type { TFunction } from 'i18next'
 import type { Collection } from '../../data/records'
 import { useRecords } from '../../data/useRecords'
 import { savePhoto } from '../../lib/photos'
-import { devicePhotoIds, type Picture } from '../../pictures/types'
+import type { Card } from '../../pictures/CardsEditor'
+import { devicePhotoIds } from '../../pictures/types'
 
-export interface WordCard {
-  text: string
-  picture: Picture
-}
+export type WordCard = Card
 
 /** A list of cards made by a teacher or parent. */
 export interface WordList {
@@ -41,35 +39,35 @@ export function listPhotoIds(list: Pick<WordList, 'cards'>): string[] {
 /**
  * Example lists. Texts live in the locale files under
  * `words.examples.<list>.title` and `words.examples.<list>.cards.<card>`;
- * pictures are ARASAAC pictograms found by these Spanish keywords, with the
- * emoji as the offline fallback.
+ * pictures are ARASAAC pictograms checked by hand, with the emoji as the
+ * offline fallback.
  */
-const EXAMPLES: { id: string; cards: { id: string; keywords: string[]; emoji: string }[] }[] = [
+const EXAMPLES: { id: string; cards: { id: string; pictogram: number; emoji: string }[] }[] = [
   {
     id: 'home',
     cards: [
-      { id: 'house', keywords: ['casa'], emoji: '🏠' },
-      { id: 'bed', keywords: ['cama'], emoji: '🛏️' },
-      { id: 'chair', keywords: ['silla'], emoji: '🪑' },
-      { id: 'door', keywords: ['puerta'], emoji: '🚪' },
+      { id: 'house', pictogram: 2317, emoji: '🏠' },
+      { id: 'bed', pictogram: 2304, emoji: '🛏️' },
+      { id: 'chair', pictogram: 3155, emoji: '🪑' },
+      { id: 'door', pictogram: 3244, emoji: '🚪' },
     ],
   },
   {
     id: 'animals',
     cards: [
-      { id: 'dog', keywords: ['perro'], emoji: '🐶' },
-      { id: 'cat', keywords: ['gato'], emoji: '🐱' },
-      { id: 'bird', keywords: ['pájaro'], emoji: '🐦' },
-      { id: 'fish', keywords: ['pez'], emoji: '🐟' },
+      { id: 'dog', pictogram: 2517, emoji: '🐶' },
+      { id: 'cat', pictogram: 2406, emoji: '🐱' },
+      { id: 'bird', pictogram: 2490, emoji: '🐦' },
+      { id: 'fish', pictogram: 2520, emoji: '🐟' },
     ],
   },
   {
     id: 'food',
     cards: [
-      { id: 'apple', keywords: ['manzana'], emoji: '🍎' },
-      { id: 'bread', keywords: ['pan'], emoji: '🍞' },
-      { id: 'milk', keywords: ['leche'], emoji: '🥛' },
-      { id: 'water', keywords: ['agua'], emoji: '💧' },
+      { id: 'apple', pictogram: 2462, emoji: '🍎' },
+      { id: 'bread', pictogram: 2494, emoji: '🍞' },
+      { id: 'milk', pictogram: 2445, emoji: '🥛' },
+      { id: 'water', pictogram: 2248, emoji: '💧' },
     ],
   },
 ]
@@ -80,7 +78,7 @@ export function exampleLists(t: TFunction): WordList[] {
     title: t(`words.examples.${list.id}.title`),
     cards: list.cards.map((c) => ({
       text: t(`words.examples.${list.id}.cards.${c.id}`),
-      picture: { kind: 'arasaacSearch', keywords: c.keywords, emoji: c.emoji },
+      picture: { kind: 'arasaac', id: c.pictogram, emoji: c.emoji },
     })),
   }))
 }

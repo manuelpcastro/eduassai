@@ -19,6 +19,8 @@ const picture = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('photo'), photoId: z.uuid() }).strict(),
 ])
 
+const card = z.object({ text: z.string().trim().min(1).max(60), picture }).strict()
+
 const step = z.object({ text: z.string().trim().min(1).max(80), picture }).strict()
 
 export const COLLECTIONS: Record<string, Record<string, CollectionDef>> = {
@@ -28,13 +30,42 @@ export const COLLECTIONS: Record<string, Record<string, CollectionDef>> = {
       maxRecords: 500,
     },
   },
+  teacch: {
+    // Printable TEACCH materials (see docs/teacch.md).
+    material: {
+      schema: z
+        .object({
+          title: z.string().trim().min(1).max(80),
+          type: z.enum(['agenda', 'firstThen', 'workSystem', 'sequence', 'labels']),
+          options: z
+            .object({
+              size: z.enum(['s', 'm', 'l']),
+              textPosition: z.enum(['below', 'above', 'none']),
+              uppercase: z.boolean(),
+              orientation: z.enum(['vertical', 'horizontal']),
+              finished: z.boolean(),
+              cutouts: z.boolean(),
+              firstThenLabels: z.enum(['first', 'now']),
+              taskCount: z.number().int().min(1).max(8),
+              symbols: z.enum(['numbers', 'colors', 'shapes']),
+              perPage: z.union([z.literal(1), z.literal(2)]),
+              color: z.enum(['red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'brown']),
+            })
+            .strict(),
+          items: z.array(card).max(20),
+          next: card.optional(),
+        })
+        .strict(),
+      maxRecords: 500,
+    },
+  },
   words: {
     list: {
       schema: z
         .object({
           title: z.string().trim().min(1).max(80),
           cards: z
-            .array(z.object({ text: z.string().trim().min(1).max(60), picture }).strict())
+            .array(card)
             .min(1)
             .max(100),
         })

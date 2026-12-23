@@ -149,6 +149,40 @@ describe('API', () => {
     }
   })
 
+  it('stores TEACCH materials and validates their options', async () => {
+    const path = '/v1/records/teacch/material'
+    const material = {
+      title: 'Agenda de hoy',
+      type: 'agenda',
+      options: {
+        size: 'm',
+        textPosition: 'below',
+        uppercase: true,
+        orientation: 'vertical',
+        finished: true,
+        cutouts: false,
+        firstThenLabels: 'first',
+        taskCount: 4,
+        symbols: 'numbers',
+        perPage: 2,
+        color: 'blue',
+      },
+      items: [{ text: 'Asamblea', picture: { kind: 'arasaac', id: 27574 } }],
+      next: { text: 'Recreo', picture: { kind: 'arasaac', id: 6204 } },
+    }
+    expect((await call('PUT', `${path}/${id(7)}`, ALICE, { data: material })).status).toBe(200)
+    const bad = [
+      { ...material, type: 'poster' },
+      { ...material, options: { ...material.options, taskCount: 20 } },
+      { ...material, items: [{ text: 'Foto', picture: { kind: 'photo', src: 'data:image/jpeg;base64,AAAA' } }] },
+      // The offline emoji of built-in pictograms is never stored.
+      { ...material, items: [{ text: 'Asamblea', picture: { kind: 'arasaac', id: 27574, emoji: '🙂' } }] },
+    ]
+    for (const data of bad) {
+      expect((await call('PUT', `${path}/${id(8)}`, ALICE, { data })).status).toBe(400)
+    }
+  })
+
   it('rejects unknown collections', async () => {
     expect((await call('GET', '/v1/records/nope/thing', ALICE)).status).toBe(404)
     expect((await call('PUT', `/v1/records/nope/thing/${id(3)}`, ALICE, { data: {} })).status).toBe(404)

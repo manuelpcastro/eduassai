@@ -5,6 +5,8 @@ import { Layout } from './components/Layout'
 import { BeforeAfterPage, CustomBeforeAfterPage } from './modules/before-after/BeforeAfterPage'
 import { ScenarioEditorPage } from './modules/before-after/ScenarioEditorPage'
 import { ScenarioListPage } from './modules/before-after/ScenarioListPage'
+import { MaterialEditorPage } from './modules/teacch/MaterialEditorPage'
+import { TeacchPage } from './modules/teacch/TeacchPage'
 import { WordListEditorPage } from './modules/words/WordListEditorPage'
 import { WordListsPage } from './modules/words/WordListsPage'
 import { ExampleWordListPage, MyWordListPage } from './modules/words/WordViewerPage'
@@ -42,6 +44,9 @@ export function AppRoutes() {
         <Route path="pictogramas/ejemplos/:listId" element={<ExampleWordListPage />} />
         <Route path="pictogramas/mis/:listId" element={<MyWordListPage />} />
         <Route path="pictogramas/mis/:listId/editar" element={<WordListEditorPage />} />
+        <Route path="teacch" element={<TeacchPage />} />
+        <Route path="teacch/nuevo/:type" element={<MaterialEditorPage />} />
+        <Route path="teacch/mis/:materialId" element={<MaterialEditorPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
