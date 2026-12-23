@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../components/Icon'
 
 interface Props {
   /** The PDF file's bytes: what is shown is exactly what will be printed. */
@@ -66,11 +67,11 @@ export function PdfPreview({ data, title, onError }: Props) {
       {pages > 1 && (
         <div className="sheet-nav">
           <button type="button" className="icon-button" disabled={page <= 1} aria-label={t('teacch.previousSheet')} onClick={() => setPage(page - 1)}>
-            ←
+            <Icon name="left" />
           </button>
           <span aria-live="polite">{label}</span>
           <button type="button" className="icon-button" disabled={page >= pages} aria-label={t('teacch.nextSheet')} onClick={() => setPage(page + 1)}>
-            →
+            <Icon name="right" />
           </button>
         </div>
       )}

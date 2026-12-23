@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../components/Icon'
 import { pictogramUrl, searchPictograms, type PictogramResult } from '../lib/arasaac'
 import { resizeImage } from '../lib/images'
 import { savePhoto } from '../lib/photos'
@@ -109,7 +110,7 @@ export function PicturePicker({
               onChange={(e) => setQuery(e.target.value)}
             />
             <button type="submit" className="secondary-button">
-              <span aria-hidden="true">🔍 </span>
+              <Icon name="search" />
               {t('editor.search')}
             </button>
           </span>
@@ -148,7 +149,7 @@ export function PicturePicker({
           disabled={disabled}
           onClick={() => fileInput.current?.click()}
         >
-          <span aria-hidden="true">📷 </span>
+          <Icon name="image" />
           {t('editor.usePhoto')}
         </button>
         <input

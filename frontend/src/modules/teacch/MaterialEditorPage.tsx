@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../components/Icon'
 import { useAuth } from '../../auth/AuthContext'
 import { newRecordId } from '../../data/records'
 import { deletePhoto, getPhoto } from '../../lib/photos'
@@ -241,7 +242,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
     <div className="teacch teacch-editor">
       <p className="breadcrumb">
         <Link to="/teacch">
-          <span aria-hidden="true">← </span>
+          <Icon name="left" />
           {t('modules.teacch.title')}
         </Link>
       </p>
@@ -291,7 +292,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
 
             {usesItems && items.length === 0 && (
               <button type="button" className="secondary-button" onClick={useExample}>
-                <span aria-hidden="true">✨</span>
+                <Icon name="list" />
                 {t('teacch.useExample')}
               </button>
             )}
@@ -389,7 +390,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
                   choices={(['vertical', 'horizontal'] as const).map((v) => ({
                     value: v,
                     label: t(`teacch.options.orientations.${v}`),
-                    icon: v === 'vertical' ? '↓' : '→',
+                    icon: <Icon name={v === 'vertical' ? 'down' : 'right'} />,
                   }))}
                   onChange={(v) => set('orientation', v)}
                 />
@@ -494,6 +495,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
             </p>
             {!isNew && (
               <button type="button" className="text-button danger" onClick={remove}>
+                <Icon name="delete" />
                 {t('teacch.deleteMaterial')}
               </button>
             )}
@@ -517,6 +519,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
                     setNotice({ text: t('teacch.undone') })
                   }}
                 >
+                  <Icon name="undo" />
                   {t('teacch.undo')}
                 </button>
               )}
@@ -533,6 +536,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
             disabled={problem !== null || busy !== null || (!isNew && !dirty)}
             onClick={save}
           >
+            <Icon name="save" />
             {busy === 'save' ? t('teacch.saving') : t('teacch.save')}
           </button>
           <button
@@ -541,6 +545,7 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
             disabled={problem !== null || busy !== null}
             onClick={download}
           >
+            <Icon name="download" />
             {busy === 'pdf' ? t('teacch.making') : t('teacch.download')}
           </button>
         </div>
@@ -549,7 +554,21 @@ function Editor({ initial, isNew }: { initial: Material; isNew: boolean }) {
   )
 }
 
-const SYMBOL_ICONS = { numbers: '1 2 3', colors: '🔴🔵', shapes: '● ■ ▲' }
+const SYMBOL_ICONS: Record<MaterialOptions['symbols'], ReactNode> = {
+  numbers: '1 2 3',
+  colors: (
+    <span className="swatches">
+      {SYMBOL_COLORS.slice(0, 3).map((c) => (
+        <span key={c} className="swatch" style={{ background: COLOR_HEX[c] }} />
+      ))}
+    </span>
+  ),
+  shapes: (
+    <svg className="shapes" viewBox="0 0 60 20">
+      <path d="M2 10a8 8 0 1 0 16 0 8 8 0 1 0-16 0zM23 3h14v14H23zM50 2l9 16H41z" />
+    </svg>
+  ),
+}
 
 function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   const id = useId()

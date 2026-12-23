@@ -40,6 +40,7 @@ intensos porque la usan niños y niñas con autismo.
 | Informar del estado de cada acción (COGA 4.5.10) | Un pictograma que no se descargaba faltaba en el PDF sin avisar | Se avisa de lo añadido, quitado, guardado, descargado y de lo que falta |
 | Menos contenido a la vez (COGA 4.6.3) | Añadir una tarjeta: buscar, elegir, escribir y confirmar | Un toque en el pictograma; la palabra se rellena y se puede cambiar. Las ayudas van plegadas |
 | Iconos junto a su texto y con un solo significado (COGA 4.2.7) | Emojis para los tipos de material | Dibujos de la hoja que se imprime; cada pictograma lleva su nombre |
+| Símbolos claros y sin ambigüedad (COGA 4.2.7) | Emojis en los botones (papelera, cámara, lupa), distintos en cada dispositivo | Un único juego de iconos de línea (`src/components/Icon.tsx`); borrar es una ✕ roja |
 | Bordes de los controles claros (COGA 4.2.5), contraste 3:1 (WCAG 1.4.11) | 1,76:1 | 4,65:1 sobre blanco y 4,23:1 sobre el fondo |
 | No depender solo del color (WCAG 1.4.1) | La opción elegida solo cambiaba de color | Lleva también una marca ✓ |
 | Evitar zonas con desplazamiento anidado (COGA 4.2.6) | Resultados en una caja con barra propia | Ocho resultados y "Ver más"; las hojas se pasan de una en una |

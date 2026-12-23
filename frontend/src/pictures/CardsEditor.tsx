@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../components/Icon'
 import { getPhoto } from '../lib/photos'
 import { PicturePicker } from './PicturePicker'
 import { PictureView } from './PictureView'
@@ -74,7 +75,7 @@ export function CardsEditor({ cards, onChange, max, heading, hideAdd, rowLabel }
                       aria-label={t('words.moveUp', { text: card.text })}
                       onClick={() => move(i, -1)}
                     >
-                      ↑
+                      <Icon name="up" />
                     </button>
                     <button
                       type="button"
@@ -83,17 +84,17 @@ export function CardsEditor({ cards, onChange, max, heading, hideAdd, rowLabel }
                       aria-label={t('words.moveDown', { text: card.text })}
                       onClick={() => move(i, 1)}
                     >
-                      ↓
+                      <Icon name="down" />
                     </button>
                   </>
                 )}
                 <button
                   type="button"
-                  className="icon-button"
+                  className="icon-button delete"
                   aria-label={t('words.removeCard', { text: card.text })}
                   onClick={() => onChange(cards.filter((_, j) => j !== i))}
                 >
-                  🗑️
+                  <Icon name="delete" />
                 </button>
               </span>
             </li>
@@ -156,7 +157,7 @@ function NewCard({ onAdd }: { onAdd: (card: Card) => void }) {
         </div>
       </div>
       <button type="button" className="action-button" disabled={!picture || !text.trim()} onClick={add}>
-        <span aria-hidden="true">➕ </span>
+        <Icon name="add" />
         {t('words.addToList')}
       </button>
     </section>

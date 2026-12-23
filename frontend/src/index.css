@@ -64,6 +64,33 @@ select {
   white-space: nowrap;
 }
 
+/* ---------- Icons ---------- */
+
+.icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action-button .icon {
+  margin-right: 0.4rem;
+}
+
+.icon-button.delete {
+  color: #b3261e;
+}
+
+.icon-button.delete:hover {
+  border-color: #b3261e;
+  background: #fbeceb;
+}
+
 /* ---------- Layout ---------- */
 
 .top-bar {
@@ -291,7 +318,7 @@ h2 {
 }
 
 .secondary-button.danger {
-  color: #8a3b2e;
+  color: #b3261e;
 }
 
 .search-status,
@@ -1087,6 +1114,9 @@ h2 {
 }
 
 .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   min-height: 44px;
   padding: 0 var(--space-1);
   border: none;
@@ -1098,7 +1128,7 @@ h2 {
 }
 
 .text-button.danger {
-  color: #8a3b2e;
+  color: #b3261e;
 }
 
 .help summary {
@@ -1348,6 +1378,18 @@ h2 {
   box-shadow: 0 0 0 1px var(--outline);
 }
 
+.swatches {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.shapes {
+  display: block;
+  width: 54px;
+  height: 18px;
+  fill: currentColor;
+}
+
 .checks {
   display: flex;
   flex-direction: column;
@@ -1505,5 +1547,8 @@ html:has(.action-bar) {
     flex: 1;
     padding-inline: 0.5rem;
     font-size: 1rem;
+  }
+  .action-buttons .action-button {
+    flex: 1.5;
   }
 }
